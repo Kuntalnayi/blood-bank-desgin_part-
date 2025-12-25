@@ -1,0 +1,43 @@
+<div class="p-6 bg-gray-100 min-h-screen">
+
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Hospital Requests</h1>
+    <button class="bg-red-600 text-white px-4 py-2 rounded-lg">
+      + New Request
+    </button>
+  </div>
+
+  <div class="bg-white rounded-xl shadow overflow-x-auto">
+    <table class="w-full">
+      <thead class="bg-gray-100 text-sm text-gray-600">
+        <tr>
+          <th class="p-3">Hospital</th>
+          <th class="p-3">Blood Group</th>
+          <th class="p-3">Units</th>
+          <th class="p-3">Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let r of requests" class="border-b hover:bg-gray-50">
+          <td class="p-3">{{ r.hospital }}</td>
+          <td class="p-3 font-semibold text-red-600">{{ r.bloodGroup }}</td>
+          <td class="p-3">{{ r.units }}</td>
+          <td class="p-3">
+            <span
+              class="px-3 py-1 rounded-full text-xs"
+              [ngClass]="{
+                'bg-yellow-100 text-yellow-700': r.status === 'Pending',
+                'bg-green-100 text-green-700': r.status === 'Approved',
+                'bg-red-100 text-red-700': r.status === 'Rejected'
+              }"
+            >
+              {{ r.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

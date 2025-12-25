@@ -1,0 +1,25 @@
+<div class="p-6 bg-gray-100 min-h-screen">
+
+  <h1 class="text-2xl font-bold mb-6">Reports</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div
+      *ngFor="let r of reports"
+      class="bg-white rounded-xl shadow p-6 text-center"
+    >
+      <p class="text-gray-500 text-sm">{{ r.title }}</p>
+      <h2 class="text-2xl font-bold mt-2 text-red-600">
+        {{ r.value }}
+      </h2>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow p-6 mt-8">
+    <h2 class="font-semibold mb-4">Summary</h2>
+    <p class="text-sm text-gray-600">
+      This section will later include charts and export options
+      (PDF / Excel). Currently dummy UI for design purpose.
+    </p>
+  </div>
+
+</div>

@@ -1,0 +1,44 @@
+<div class="p-6 bg-gray-100 min-h-screen">
+
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Donor Management</h1>
+    <button class="bg-red-600 text-white px-4 py-2 rounded-lg">
+      + Add Donor
+    </button>
+  </div>
+
+  <div class="bg-white rounded-xl shadow overflow-x-auto">
+    <table class="w-full">
+      <thead class="bg-gray-100 text-sm text-gray-600">
+        <tr>
+          <th class="p-3">Name</th>
+          <th class="p-3">Blood Group</th>
+          <th class="p-3">Phone</th>
+          <th class="p-3">City</th>
+          <th class="p-3">Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let d of donors" class="border-b hover:bg-gray-50">
+          <td class="p-3">{{ d.name }}</td>
+          <td class="p-3 font-semibold text-red-600">{{ d.bloodGroup }}</td>
+          <td class="p-3">{{ d.phone }}</td>
+          <td class="p-3">{{ d.city }}</td>
+          <td class="p-3">
+            <span
+              class="px-3 py-1 rounded-full text-xs"
+              [ngClass]="{
+                'bg-green-100 text-green-700': d.status === 'Active',
+                'bg-gray-200 text-gray-700': d.status === 'Inactive'
+              }"
+            >
+              {{ d.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

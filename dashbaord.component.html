@@ -1,0 +1,74 @@
+<!-- dashboard.page.html -->
+<div class="p-6 bg-gray-100 min-h-screen">
+
+  <!-- Page Header -->
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Dashboard</h1>
+    <p class="text-sm text-gray-500">
+      Overview of blood bank system
+    </p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div
+      *ngFor="let stat of stats"
+      class="rounded-xl shadow bg-white p-5 flex items-center justify-between"
+    >
+      <div>
+        <p class="text-sm text-gray-500">{{ stat.title }}</p>
+        <h2 class="text-2xl font-bold">{{ stat.value }}</h2>
+      </div>
+
+      <div
+        class="w-12 h-12 flex items-center justify-center rounded-full"
+        [ngClass]="stat.color"
+      >
+        <span class="text-xl font-bold">🩸</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Requests Table -->
+  <div class="bg-white rounded-xl shadow p-6">
+    <h2 class="text-lg font-semibold mb-4">
+      Recent Blood Requests
+    </h2>
+
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse">
+        <thead>
+          <tr class="bg-gray-100 text-left text-sm text-gray-600">
+            <th class="p-3">Hospital</th>
+            <th class="p-3">Blood Group</th>
+            <th class="p-3">Units</th>
+            <th class="p-3">Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr
+            *ngFor="let req of recentRequests"
+            class="border-b hover:bg-gray-50"
+          >
+            <td class="p-3">{{ req.hospital }}</td>
+            <td class="p-3">{{ req.bloodGroup }}</td>
+            <td class="p-3">{{ req.units }}</td>
+            <td class="p-3">
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium"
+                [ngClass]="{
+                  'bg-yellow-100 text-yellow-700': req.status === 'Pending',
+                  'bg-green-100 text-green-700': req.status === 'Approved'
+                }"
+              >
+                {{ req.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,43 @@
+<div class="p-6 bg-gray-100 min-h-screen">
+
+  <h1 class="text-2xl font-bold mb-6">Donor Details</h1>
+
+  <div class="bg-white rounded-xl shadow p-6 max-w-xl">
+    <div class="space-y-4">
+
+      <div class="flex justify-between">
+        <span class="text-gray-500">Name</span>
+        <span class="font-medium">{{ donor.name }}</span>
+      </div>
+
+      <div class="flex justify-between">
+        <span class="text-gray-500">Blood Group</span>
+        <span class="font-medium text-red-600">{{ donor.bloodGroup }}</span>
+      </div>
+
+      <div class="flex justify-between">
+        <span class="text-gray-500">Phone</span>
+        <span class="font-medium">{{ donor.phone }}</span>
+      </div>
+
+      <div class="flex justify-between">
+        <span class="text-gray-500">City</span>
+        <span class="font-medium">{{ donor.city }}</span>
+      </div>
+
+      <div class="flex justify-between">
+        <span class="text-gray-500">Age</span>
+        <span class="font-medium">{{ donor.age }}</span>
+      </div>
+
+      <div class="flex justify-between">
+        <span class="text-gray-500">Status</span>
+        <span class="px-3 py-1 rounded-full text-xs bg-green-100 text-green-700">
+          {{ donor.status }}
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+</div>

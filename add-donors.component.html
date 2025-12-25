@@ -1,0 +1,115 @@
+<div class="p-6 bg-gray-100 min-h-screen">
+
+  <h1 class="text-2xl font-bold mb-6">Add New Donor</h1>
+
+  <div class="bg-white rounded-xl shadow p-6 max-w-3xl">
+    <form
+      [formGroup]="donorForm"
+      (ngSubmit)="submit()"
+      class="grid grid-cols-1 md:grid-cols-2 gap-5"
+    >
+
+      <!-- Name -->
+      <div>
+        <label class="text-sm font-medium">Full Name</label>
+        <input
+          type="text"
+          formControlName="name"
+          class="input"
+          placeholder="Rahul Sharma"
+        />
+        <p *ngIf="name?.touched && name?.invalid" class="error">
+          Name is required
+        </p>
+      </div>
+
+      <!-- Blood Group -->
+      <div>
+        <label class="text-sm font-medium">Blood Group</label>
+        <select formControlName="bloodGroup" class="input">
+          <option value="">Select</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option>
+          <option>AB+</option><option>AB-</option>
+        </select>
+        <p *ngIf="bloodGroup?.touched && bloodGroup?.invalid" class="error">
+          Blood group required
+        </p>
+      </div>
+
+      <!-- Phone -->
+      <div>
+        <label class="text-sm font-medium">Phone</label>
+        <input
+          type="text"
+          formControlName="phone"
+          class="input"
+          placeholder="9876543210"
+        />
+        <p *ngIf="phone?.touched && phone?.invalid" class="error">
+          Valid phone number required
+        </p>
+      </div>
+
+      <!-- City -->
+      <div>
+        <label class="text-sm font-medium">City</label>
+        <input
+          type="text"
+          formControlName="city"
+          class="input"
+          placeholder="Mumbai"
+        />
+        <p *ngIf="city?.touched && city?.invalid" class="error">
+          City is required
+        </p>
+      </div>
+
+      <!-- Age -->
+      <div>
+        <label class="text-sm font-medium">Age</label>
+        <input
+          type="number"
+          formControlName="age"
+          class="input"
+          placeholder="25"
+        />
+        <p *ngIf="age?.touched && age?.invalid" class="error">
+          Age is required
+        </p>
+      </div>
+
+      <!-- Gender -->
+      <div>
+        <label class="text-sm font-medium">Gender</label>
+        <select formControlName="gender" class="input">
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+        <p *ngIf="gender?.touched && gender?.invalid" class="error">
+          Gender required
+        </p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="md:col-span-2 flex gap-4 mt-4">
+        <button
+          type="submit"
+          class="bg-red-600 text-white px-6 py-2 rounded-lg"
+        >
+          Save Donor
+        </button>
+        <button
+          type="button"
+          class="border px-6 py-2 rounded-lg"
+        >
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</div>
